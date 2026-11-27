@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Segunda Cosecha · Rescata comida cerca de ti</title>
+<title>Prototipo · Rescata Frutas y Verduras</title>
 <style>
 :root{--bg:#f1f7ee;--card:#fff;--ink:#12301f;--mute:#5b7464;--g:#1f9d55;--g2:#0d5f35;--gl:#dcf1e1;--acc:#f2a22a;--line:#d8e6da;--map:#e4f0dc;--block:#d0e4c6;--street:#fbfdf9;--water:#8fcde3;--park:#9fd486;--sh:0 4px 16px rgba(13,95,53,.12);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a12;--card:#14281c;--ink:#e6f4ea;--mute:#93b09c;--g:#35c06f;--g2:#7fe0a5;--gl:#1b3a27;--line:#244533;--map:#17301f;--block:#1d3b28;--street:#2a4a36;--water:#1f5a73;--park:#2f6a3a;--sh:0 4px 16px rgba(0,0,0,.4);color-scheme:dark}}
@@ -82,8 +82,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 20px}
 <body>
 <header><div class="wrap">
 <div class="top"><div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C9 4 4 9 4 15c0 2 1 4 3 5 6 1 13-3 13-16z"/><path d="M4 21c3-6 7-9 12-11"/></svg></div>
-<div><h1>Segunda Cosecha</h1><div class="sub">Hoy se rescata lo que mañana sería basura</div></div></div>
-<div class="addr">📍 Plaza imaginaria de Cúcuta <span>Recoges en el Punto Rescate</span></div>
+<div><h1>Prototipo</h1><div class="sub">Rescata frutas y verduras</div></div></div>
+<div class="addr">📍 Barrio Prototipo <span>"Punto Rescate" inicia el recorrido del pedido</span></div>
 </div></header>
 
 <main class="wrap">
@@ -98,12 +98,12 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 20px}
 <rect width="800" height="560" fill="var(--map)"/>
 <rect x="40" y="40" width="190" height="130" rx="24" fill="var(--park)"/>
 <g fill="#2e8b4f"><circle cx="80" cy="80" r="14"/><circle cx="130" cy="120" r="16"/><circle cx="190" cy="76" r="13"/><circle cx="175" cy="140" r="11"/></g>
-<text x="135" y="62" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">Parque Verde</text>
+<text x="135" y="62" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">Parque el gran pollon</text>
 <path d="M0 470C200 420 380 520 800 470" stroke="var(--water)" stroke-width="44" fill="none"/>
-<text x="560" y="478" font-size="13" font-weight="700" fill="var(--ink)" opacity=".7">Canal</text>
+<text x="560" y="478" font-size="13" font-weight="700" fill="var(--ink)" opacity=".7">Canal Bogota</text>
 <g stroke="var(--street)" stroke-width="22" fill="none"><path d="M0 215H800"/><path d="M0 345H800"/><path d="M300 0V560"/><path d="M570 0V560"/></g>
 <rect x="330" y="235" width="210" height="90" rx="18" fill="var(--street)"/>
-<text x="435" y="258" font-size="12" font-weight="800" text-anchor="middle" fill="var(--ink)">Plaza Mercado</text>
+<text x="435" y="258" font-size="12" font-weight="800" text-anchor="middle" fill="var(--ink)">Plaza de Mercado</text>
 <g transform="translate(435 295)"><circle r="22" fill="#f2a22a" stroke="#fff" stroke-width="3"/><text y="7" font-size="20" text-anchor="middle">📦</text></g>
 <text x="435" y="337" font-size="11" font-weight="800" text-anchor="middle" fill="var(--ink)">Punto Rescate</text>
 <g transform="translate(440 400)"><circle class="me" r="8" fill="#2a7de1"/><circle r="9" fill="#2a7de1" stroke="#fff" stroke-width="3"/><text y="26" font-size="11" font-weight="800" text-anchor="middle" fill="var(--ink)">Tú</text></g>
@@ -118,7 +118,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 20px}
 <p class="hint">Comida sana pero “fea”, a ~60 % del precio normal. Se recoge hoy en el Punto Rescate.</p>
 <div id="list"></div>
 </main>
-<footer>🌍 Prototipo con datos de ejemplo · Segunda Cosecha · Menos comida a la basura, más plata para el vendedor<br>Pagas con Nequi, Daviplata o efectivo al recoger. La comisión del 15 % la asume el vendedor.</footer>
+<footer>🌍 Prototipo con datos de ejemplo · Menos comida a la basura, más plata para el vendedor<br>Pagas con Nequi, Daviplata o efectivo al recoger. La comisión del 15 % la asume el vendedor.</footer>
 
 <div id="bar"><button id="cartbtn"></button></div>
 <div id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
@@ -127,12 +127,12 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 20px}
 const $=s=>document.querySelector(s),money=n=>'$'+n.toLocaleString('es-CO'),R=n=>Math.round(n*.6/100)*100;
 const U={x:440,y:400};
 const S=[
-{id:'dj',n:'Frutas Don Jorge',e:'🍌',x:235,y:190,h:15,l:'3:00 p. m.',p:[['Plátano maduro','🍌','fruta',12,2500],['Mango tommy','🥭','fruta',8,4000],['Piña pintona','🍍','fruta',6,3000]]},
-{id:'je',n:'Frutas Jerónimo',e:'🍊',x:330,y:415,h:14.5,l:'2:30 p. m.',p:[['Naranja de jugo','🍊','fruta',10,2200],['Aguacate maduro','🥑','fruta',5,6000]]},
-{id:'an',n:'Fruver Andrés',e:'🍅',x:640,y:290,h:15,l:'3:00 p. m.',p:[['Tomate maduro','🍅','verdura',8,2500],['Cebolla larga','🧅','verdura',7,2000],['Zanahoria','🥕','verdura',6,1800]]},
-{id:'ma',n:'La Mata de Mango',e:'🍋',x:470,y:150,h:15.5,l:'3:30 p. m.',p:[['Limón tahití','🍋','fruta',5,3000],['Papaya','🍈','fruta',6,2800]]},
+{id:'dj',n:'Fruver Andrés',e:'🍌',x:235,y:190,h:15,l:'3:00 p. m.',p:[['Plátano maduro','🍌','fruta',12,2500],['Mango','🥭','fruta',8,4000],['Piña pintona','🍍','fruta',6,3000]]},
+{id:'je',n:'Tienda Jerónimo',e:'🍊',x:330,y:415,h:14.5,l:'2:30 p. m.',p:[['Jugo de Naranja','🍊','fruta',10,2200],['Aguacate maduro','🥑','fruta',5,6000]]},
+{id:'an',n:'Tienda Don Jorge',e:'🍅',x:640,y:290,h:15,l:'3:00 p. m.',p:[['Tomate maduro','🍅','verdura',8,2500],['Cebolla larga','🧅','verdura',7,2000],['Zanahoria','🥕','verdura',6,1800]]},
+{id:'ma',n:'Fruta Don Camilo',e:'🍋',x:470,y:150,h:15.5,l:'3:30 p. m.',p:[['Limón tahití','🍋','fruta',5,3000],['Papaya','🍈','fruta',6,2800]]},
 {id:'ro',n:'Verduras Doña Rosa',e:'🥬',x:690,y:120,h:15,l:'3:00 p. m.',p:[['Pimentón','🫑','verdura',4,4500],['Pepino cohombro','🥒','verdura',6,2200],['Lechuga batavia','🥬','verdura',5,2000]]},
-{id:'tr',n:'Fruver El Trébol',e:'🍓',x:160,y:300,h:14.5,l:'2:30 p. m.',p:[['Fresa','🍓','fruta',3,9000],['Pera','🍐','fruta',5,4000]]}
+{id:'tr',n:'Manguito Ricos',e:'🍓',x:160,y:300,h:14.5,l:'2:30 p. m.',p:['Mango','🥭','fruta',3,9000]}
 ];
 S.forEach(s=>{s.p=s.p.map(([n,e,c,k,r])=>({n,e,c,k,r,s:R(r)}));s.d=Math.round(Math.hypot(s.x-U.x,s.y-U.y)*1.2/10)*10});
 S.sort((a,b)=>a.d-b.d);
@@ -184,7 +184,7 @@ function openCart(){const keys=Object.keys(cart);if(!keys.length){close();return
  sh.innerHTML=`<h3>Tu pedido <button class="x" onclick="close()" aria-label="Cerrar">✕</button></h3>`+
  keys.map(k=>{const{s,p}=item(k);return`<div class="ci"><div class="em" style="width:44px;height:44px;font-size:26px">${p.e}</div><div class="t"><b>${p.n}</b><br><small>${s.n} · ${money(p.s)}/kg</small></div>${ctl(k,p)}</div>`}).join('')+
  `<div class="sum"><div><span>Precio normal</span><s>${money(t.n)}</s></div><div><span>Precio de rescate</span><span>${money(t.r)}</span></div><div class="save"><span>♻️ Ahorras</span><span>${money(t.n-t.r)}</span></div><div class="big"><span>Total</span><span>${money(t.r)}</span></div></div>`+
- `<label class="f" for="nm">Tu nombre</label><input id="nm" type="text" autocomplete="name" placeholder="Ej. Laura Gómez">
+ `<label class="f" for="nm">Tu nombre</label><input id="nm" type="text" autocomplete="name" placeholder="Ej. Santiago Gómez Caballero">
  <label class="f" for="tl">Celular (para avisarte por WhatsApp)</label><input id="tl" type="tel" inputmode="numeric" placeholder="3001234567">
  <label class="f">Cómo pagas</label><div class="pay"><label><input type="radio" name="pg" value="Nequi" checked>📱 Nequi</label><label><input type="radio" name="pg" value="Daviplata">💳 Daviplata</label><label><input type="radio" name="pg" value="Efectivo">💵 Efectivo</label></div>
  <div class="err" id="er" role="alert"></div><button class="cta" onclick="confirmar()">Reservar y recibir código</button>`}
@@ -196,7 +196,7 @@ function confirmar(){const nm=$('#nm').value.trim(),tl=$('#tl').value.replace(/\
  const code='SC-'+Math.floor(1000+Math.random()*9000);cart={};sh.dataset.done=1;
  sh.innerHTML=`<div class="ok">🌱</div><h3 style="justify-content:center">¡Listo, ${nm.split(' ')[0]}!</h3><p style="text-align:center;margin:0">Rescataste <b>${q} kg</b> de comida que hoy se perdía.</p><div class="code" aria-label="Código de recogida">${code}</div>
  <div class="sum"><div><span>📍 Dónde</span><span>Punto Rescate · Plaza Mercado</span></div><div><span>⏰ Hasta</span><span>${l} de hoy</span></div><div><span>💰 Pago (${pg})</span><span>${money(t.r)}</span></div></div>
- <p class="hint" style="text-align:center">Muestra este código al vendedor. Te avisamos al ${tl.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')} por WhatsApp.</p><button class="cta" onclick="close();render()">Seguir rescatando</button>`;render()}
+ <p class="hint" style="text-align:center">Muestra este código al vendedor. Te avisamos al ${tl.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')} por WhatsApp.</p><button class="cta" onclick="close();render()">Seguir rescatando Comida</button>`;render()}
 
 setVB();render();
 </script>

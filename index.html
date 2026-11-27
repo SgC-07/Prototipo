@@ -78,6 +78,16 @@ input[type=text],input[type=tel]{width:100%;padding:12px;border-radius:12px;bord
 .code{font-size:40px;font-weight:900;letter-spacing:4px;text-align:center;background:var(--gl);border:3px dashed var(--g);border-radius:18px;padding:14px;margin:12px 0;color:var(--g2)}
 .ok{text-align:center;font-size:52px}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 20px}
+.dv{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--line);border-radius:18px;margin-bottom:10px}
+.dv .av{width:48px;height:48px}.dv .t{flex:1;min-width:0}.dv small{color:var(--mute)}
+.stars{color:var(--acc);font-weight:900;letter-spacing:1px}
+.dv .bt{display:flex;flex-direction:column;gap:6px}
+.dv .bt button{border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px}
+.yes{background:var(--g);color:#fff}.no{background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.cta.sec{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+#trk{position:absolute;left:10px;right:10px;bottom:10px;background:#0d5f35;color:#fff;border-radius:16px;padding:10px 12px;display:none;align-items:center;gap:10px;font-weight:700;font-size:14px;box-shadow:var(--sh)}
+#trk.on{display:flex}#trk.on+#pop{bottom:70px}
+#trk button{margin-left:auto;background:rgba(255,255,255,.2);border-radius:50%;width:28px;height:28px;flex:none}
 </style></head>
 <body>
 <header><div class="wrap">
@@ -100,25 +110,26 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 20px}
 <g fill="#2e8b4f"><circle cx="80" cy="80" r="14"/><circle cx="130" cy="120" r="16"/><circle cx="190" cy="76" r="13"/><circle cx="175" cy="140" r="11"/></g>
 <text x="135" y="62" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">Parque el gran pollon</text>
 <path d="M0 470C200 420 380 520 800 470" stroke="var(--water)" stroke-width="44" fill="none"/>
-<text x="560" y="478" font-size="13" font-weight="700" fill="var(--ink)" opacity=".7">Canal Bogota</text>
+<text x="26" y="466" font-size="13" font-weight="700" fill="var(--ink)" opacity=".8">Canal Bogota</text>
 <g stroke="var(--street)" stroke-width="22" fill="none"><path d="M0 215H800"/><path d="M0 345H800"/><path d="M300 0V560"/><path d="M570 0V560"/></g>
 <rect x="330" y="235" width="210" height="90" rx="18" fill="var(--street)"/>
 <text x="435" y="258" font-size="12" font-weight="800" text-anchor="middle" fill="var(--ink)">Plaza de Mercado</text>
 <g transform="translate(435 295)"><circle r="22" fill="#f2a22a" stroke="#fff" stroke-width="3"/><text y="7" font-size="20" text-anchor="middle">📦</text></g>
 <text x="435" y="337" font-size="11" font-weight="800" text-anchor="middle" fill="var(--ink)">Punto Rescate</text>
 <g transform="translate(440 400)"><circle class="me" r="8" fill="#2a7de1"/><circle r="9" fill="#2a7de1" stroke="#fff" stroke-width="3"/><text y="26" font-size="11" font-weight="800" text-anchor="middle" fill="var(--ink)">Tú</text></g>
-<g id="pins"></g>
+<polyline id="rt" display="none" fill="none" stroke="#2a7de1" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round" stroke-linejoin="round"/><g id="pins"></g><g id="drv" display="none"><circle r="19" fill="#fff" stroke="#1f9d55" stroke-width="3"/><text y="8" font-size="22" text-anchor="middle">🛵</text></g>
 </svg>
 <div class="legend">🌱 Toca un puesto</div>
 <div class="zoom"><button id="zi" aria-label="Acercar">+</button><button id="zo" aria-label="Alejar">−</button><button id="zr" aria-label="Centrar mapa" style="font-size:16px">⌖</button></div>
+<div id="trk" aria-live="polite"></div>
 <div id="pop" aria-live="polite"></div>
 </div>
 
 <h2>Ofertas de rescate cerca de ti</h2>
-<p class="hint">Comida sana pero “fea”, a ~60 % del precio normal. Se recoge hoy en el Punto Rescate.</p>
+<p class="hint">Comida sana pero “fea”, a ~60 % del precio normal. Un conductor sale del Punto Rescate, recoge tu pedido y te lo lleva.</p>
 <div id="list"></div>
 </main>
-<footer>🌍 Prototipo con datos de ejemplo · Menos comida a la basura, más plata para el vendedor<br>Pagas con Nequi, Daviplata o efectivo al recoger. La comisión del 15 % la asume el vendedor.</footer>
+<footer>🌍 Prototipo con datos de ejemplo · Menos comida a la basura, más plata para el vendedor<br>Pagas con Nequi, Daviplata o efectivo al recibir. La comisión del 15 % la asume el vendedor.</footer>
 
 <div id="bar"><button id="cartbtn"></button></div>
 <div id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
@@ -132,7 +143,7 @@ const S=[
 {id:'an',n:'Tienda Don Jorge',e:'🍅',x:640,y:290,h:15,l:'3:00 p. m.',p:[['Tomate maduro','🍅','verdura',8,2500],['Cebolla larga','🧅','verdura',7,2000],['Zanahoria','🥕','verdura',6,1800]]},
 {id:'ma',n:'Fruta Don Camilo',e:'🍋',x:470,y:150,h:15.5,l:'3:30 p. m.',p:[['Limón tahití','🍋','fruta',5,3000],['Papaya','🍈','fruta',6,2800]]},
 {id:'ro',n:'Verduras Doña Rosa',e:'🥬',x:690,y:120,h:15,l:'3:00 p. m.',p:[['Pimentón','🫑','verdura',4,4500],['Pepino cohombro','🥒','verdura',6,2200],['Lechuga batavia','🥬','verdura',5,2000]]},
-{id:'tr',n:'Manguito Ricos',e:'🍓',x:160,y:300,h:14.5,l:'2:30 p. m.',p:['Mango','🥭','fruta',3,9000]}
+{id:'tr',n:'Manguito Ricos',e:'🥭',x:160,y:300,h:14.5,l:'2:30 p. m.',p:[['Mango','🥭','fruta',3,9000]]}
 ];
 S.forEach(s=>{s.p=s.p.map(([n,e,c,k,r])=>({n,e,c,k,r,s:R(r)}));s.d=Math.round(Math.hypot(s.x-U.x,s.y-U.y)*1.2/10)*10});
 S.sort((a,b)=>a.d-b.d);
@@ -149,7 +160,7 @@ return q?`<div class="step"><button onclick="setQ('${k}',-1)" aria-label="Quitar
 function render(){
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==f));
  $('#list').innerHTML=S.map(s=>{const v=vis(s);if(!v.length)return'';
-  return`<section class="card" id="c-${s.id}"><div class="ch"><div class="av">${s.e}</div><div><b>${s.n}</b><small>📍 a ${s.d} m · Recoge hasta las ${s.l}</small></div><span class="tag">🌱 ${v.length} oferta${v.length>1?'s':''}</span></div>`+
+  return`<section class="card" id="c-${s.id}"><div class="ch"><div class="av">${s.e}</div><div><b>${s.n}</b><small>📍 a ${s.d} m · Disponible hasta las ${s.l}</small></div><span class="tag">🌱 ${v.length} oferta${v.length>1?'s':''}</span></div>`+
   v.map(({p,i})=>{const k=s.id+':'+i;return`<div class="row"><div class="em">${p.e}</div><div class="t"><b>${p.n}</b><span class="pr">${money(p.s)}/kg<s>${money(p.r)}</s><span class="off40">−40 %</span></span><div class="left">Quedan ${p.k} kg</div></div>${ctl(k,p)}</div>`}).join('')+'</section>'}).join('')||'<div class="empty">No hay ofertas con este filtro.</div>';
  $('#pins').innerHTML=S.map(s=>{const n=vis(s).filter(o=>o.p.k).length;return`<g class="pin${n?'':' off'}" data-id="${s.id}" transform="translate(${s.x} ${s.y})" tabindex="0" role="button" aria-label="${s.n}"><path d="M0 34C-6 22-22 12-22-4a22 22 0 0144 0C22 12 6 22 0 34z" fill="${sel==s.id?'#f2a22a':'#1f9d55'}" stroke="#fff" stroke-width="3"/><text y="3" font-size="22" text-anchor="middle">${s.e}</text><circle cx="17" cy="-20" r="10" fill="#0d5f35" stroke="#fff" stroke-width="2"/><text x="17" y="-16" font-size="12" font-weight="800" text-anchor="middle" fill="#fff">${n}</text></g>`}).join('');
  const t=tot(),q=kg();$('#bar').classList.toggle('on',q>0);$('#cartbtn').innerHTML=`<span>🛒 Ver pedido · ${q} kg</span><span>${money(t.r)}</span>`;
@@ -175,9 +186,9 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{f=c.dataset.f;rende
 
 /* Pedido */
 const ov=$('#ov'),sh=$('#sheet');
-function close(){ov.classList.remove('on');delete sh.dataset.done}
-ov.addEventListener('click',e=>{if(e.target==ov)close()});
-addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+function close(){ov.classList.remove('on');delete sh.dataset.done;delete sh.dataset.lock}
+ov.addEventListener('click',e=>{if(e.target==ov&&!sh.dataset.lock)close()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!sh.dataset.lock)close()});
 $('#cartbtn').onclick=openCart;
 function openCart(){const keys=Object.keys(cart);if(!keys.length){close();return}
  const t=tot();ov.classList.add('on');
@@ -188,15 +199,46 @@ function openCart(){const keys=Object.keys(cart);if(!keys.length){close();return
  <label class="f" for="tl">Celular (para avisarte por WhatsApp)</label><input id="tl" type="tel" inputmode="numeric" placeholder="3001234567">
  <label class="f">Cómo pagas</label><div class="pay"><label><input type="radio" name="pg" value="Nequi" checked>📱 Nequi</label><label><input type="radio" name="pg" value="Daviplata">💳 Daviplata</label><label><input type="radio" name="pg" value="Efectivo">💵 Efectivo</label></div>
  <div class="err" id="er" role="alert"></div><button class="cta" onclick="confirmar()">Reservar y recibir código</button>`}
+let order=null,dn=0,drivers=[],req=0;
+const stars=n=>{const r=Math.round(n);return'★'.repeat(r)+'☆'.repeat(5-r)};
+function moreDrivers(n=3){for(let i=0;i<n;i++){dn++;drivers.push({n:'Conductor '+dn,st:+(4.3+Math.random()*.7).toFixed(1),tr:Math.floor(80+Math.random()*2400),eta:2+Math.floor(Math.random()*7)})}}
 function confirmar(){const nm=$('#nm').value.trim(),tl=$('#tl').value.replace(/\D/g,'');
  if(nm.length<2)return $('#er').textContent='Escribe tu nombre para la reserva.';
  if(tl.length!=10)return $('#er').textContent='El celular debe tener 10 dígitos.';
- const pg=document.querySelector('input[name=pg]:checked').value,t=tot(),q=kg();let h=99,l='';
- Object.keys(cart).forEach(k=>{const{s,p}=item(k);p.k-=cart[k];if(s.h<h){h=s.h;l=s.l}});
- const code='SC-'+Math.floor(1000+Math.random()*9000);cart={};sh.dataset.done=1;
- sh.innerHTML=`<div class="ok">🌱</div><h3 style="justify-content:center">¡Listo, ${nm.split(' ')[0]}!</h3><p style="text-align:center;margin:0">Rescataste <b>${q} kg</b> de comida que hoy se perdía.</p><div class="code" aria-label="Código de recogida">${code}</div>
- <div class="sum"><div><span>📍 Dónde</span><span>Punto Rescate · Plaza Mercado</span></div><div><span>⏰ Hasta</span><span>${l} de hoy</span></div><div><span>💰 Pago (${pg})</span><span>${money(t.r)}</span></div></div>
- <p class="hint" style="text-align:center">Muestra este código al vendedor. Te avisamos al ${tl.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')} por WhatsApp.</p><button class="cta" onclick="close();render()">Seguir rescatando Comida</button>`;render()}
+ const pg=document.querySelector('input[name=pg]:checked').value,t=tot(),q=kg(),items=[],st=[];let l='',h=99;
+ Object.keys(cart).forEach(k=>{const{s,p}=item(k);p.k-=cart[k];items.push([p,cart[k]]);if(!st.includes(s))st.push(s);if(s.h<h){h=s.h;l=s.l}});
+ let cur={x:435,y:295};const stops=[];
+ while(st.length){st.sort((a,b)=>Math.hypot(a.x-cur.x,a.y-cur.y)-Math.hypot(b.x-cur.x,b.y-cur.y));cur=st.shift();stops.push(cur)}
+ order={nm,tl,pg,t,q,l,items,stops,code:'SC-'+Math.floor(1000+Math.random()*9000)};
+ cart={};drivers=[];dn=0;moreDrivers();sh.dataset.done=1;sh.dataset.lock=1;render();showDrivers()}
+function showDrivers(){const o=order;
+ sh.innerHTML=`<h3>Elige tu conductor</h3><p class="hint">Estos conductores quieren llevar tu pedido de ${o.q} kg (${money(o.t.r)}). Sale del Punto Rescate, pasa por ${o.stops.length} puesto${o.stops.length>1?'s':''} y llega a ti.</p>`+
+ (drivers.map((d,i)=>`<div class="dv"><div class="av">🛵</div><div class="t"><b>${d.n}</b><br><span class="stars" aria-label="${d.st} de 5 estrellas">${stars(d.st)}</span> <b>${d.st}</b><br><small>${d.tr.toLocaleString('es-CO')} viajes · llega al Punto Rescate en ${d.eta} min</small></div><div class="bt"><button class="yes" onclick="accept(${i})">Aceptar</button><button class="no" onclick="deny(${i})">Denegar</button></div></div>`).join('')||`<div class="empty">Denegaste a todos los conductores.</div><button class="cta" onclick="moreDrivers(2);showDrivers()">Buscar más conductores</button>`)+
+ `<button class="cta sec" onclick="cancelar()">Cancelar pedido</button>`}
+function deny(i){drivers.splice(i,1);showDrivers()}
+function cancelar(){order.items.forEach(([p,q])=>p.k+=q);order=null;close();render()}
+function accept(i){const d=order.dr=drivers[i],o=order;delete sh.dataset.lock;
+ sh.innerHTML=`<div class="ok">🛵</div><h3 style="justify-content:center;text-align:center">¡${d.n} aceptó tu pedido, ${o.nm.split(' ')[0]}!</h3><p style="text-align:center;margin:0"><span class="stars">${stars(d.st)}</span> <b>${d.st}</b> · ${d.tr.toLocaleString('es-CO')} viajes</p><div class="code" aria-label="Código de entrega">${o.code}</div>
+ <div class="sum"><div><span>🌱 Rescatas</span><span>${o.q} kg</span></div><div><span>🧺 Pasa por</span><span style="text-align:right">${o.stops.map(s=>s.n).join(' → ')}</span></div><div><span>💰 Pago (${o.pg})</span><span>${money(o.t.r)}</span></div></div>
+ <p class="hint" style="text-align:center">Dale este código al conductor cuando llegue. Te avisamos al ${o.tl.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')} por WhatsApp.</p>
+ <button class="cta" onclick="close();track()">Ver recorrido en el mapa</button><button class="cta sec" onclick="close();render()">Seguir rescatando</button>`}
+function status(t){$('#trk').className='on';$('#trk').innerHTML=`<span>🛵</span><span>${t}</span><button aria-label="Ocultar seguimiento" onclick="stopTrack()">✕</button>`}
+function stopTrack(){cancelAnimationFrame(req);$('#trk').className='';$('#drv').setAttribute('display','none');$('#rt').setAttribute('display','none')}
+function track(){cancelAnimationFrame(req);const o=order,P=[{x:435,y:295,n:'el Punto Rescate'},...o.stops.map(s=>({x:s.x,y:s.y+30,n:s.n})),{x:U.x,y:U.y,n:'tu ubicación'}];
+ vb={x:0,y:0,w:800,h:560};setVB();$('.mapbox').scrollIntoView({behavior:'smooth',block:'center'});
+ $('#rt').setAttribute('points',P.map(p=>p.x+','+p.y).join(' '));$('#rt').setAttribute('display','inline');$('#drv').setAttribute('display','inline');
+ let i=0,pos={x:P[0].x,y:P[0].y},wait=1,last=performance.now();
+ const mv=()=>$('#drv').setAttribute('transform',`translate(${pos.x} ${pos.y})`);mv();
+ status(`${o.dr.n} sale del Punto Rescate…`);
+ (function fr(t){const dt=Math.min(.1,(t-last)/1000);last=t;
+  if(wait>0){wait-=dt;if(wait<=0)status(`${o.dr.n} va hacia ${P[i+1].n}`)}
+  else{const a=P[i+1],dx=a.x-pos.x,dy=a.y-pos.y,d=Math.hypot(dx,dy),step=110*dt;
+   if(d<=step){pos={x:a.x,y:a.y};i++;mv();
+    if(i==P.length-1){status(`✅ ¡Pedido entregado! Código ${o.code}`);return}
+    wait=1.2;status(`Recogiendo en ${a.n}…`)}
+   else{pos.x+=dx/d*step;pos.y+=dy/d*step}}
+  mv();req=requestAnimationFrame(fr)})(last);
+}
 
 setVB();render();
 </script>
